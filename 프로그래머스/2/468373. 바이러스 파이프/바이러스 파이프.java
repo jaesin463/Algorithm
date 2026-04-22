@@ -31,41 +31,41 @@ class Solution {
         }
         
         if(prevType != 1) {
-            List<Integer> newVirus = infection(virus, pipes, 1);
+            List<Integer> newVirus = spread(virus, pipes, 1);
             infectionDfs(depth + 1, virus, pipes, 1, n, k);
             cure(virus, newVirus);
         }
         if(prevType != 2) {
-            List<Integer> newVirus = infection(virus, pipes, 2);
+            List<Integer> newVirus = spread(virus, pipes, 2);
             infectionDfs(depth + 1, virus, pipes, 2, n, k);
             cure(virus, newVirus);
         }
         if(prevType != 3) {
-            List<Integer> newVirus = infection(virus, pipes, 3);
+            List<Integer> newVirus = spread(virus, pipes, 3);
             infectionDfs(depth + 1, virus, pipes, 3, n, k);
             cure(virus, newVirus);
         }
     }
     
-    public List<Integer> infection(List<Integer> virus, List<List<Pipe>> pipes, int type) {
+    public List<Integer> spread(List<Integer> virus, List<List<Pipe>> pipes, int type) {
         List<Integer> newVirus = new ArrayList<>();
                 
         for(Integer v : virus) {
             List<Pipe> pipe = pipes.get(v);
             Queue<Pipe> q = new LinkedList<>();
             
-            for(Pipe pi : pipe) {
-                if(pi.type == type && !virus.contains(pi.next) && !newVirus.contains(pi.next))
-                    q.offer(pi);
+            for(Pipe nxtPipe : pipe) {
+                if(nxtPipe.type == type && !virus.contains(nxtPipe.next) && !newVirus.contains(nxtPipe.next))
+                    q.offer(nxtPipe);
             }
             
             while(!q.isEmpty()) {
-                Pipe p = q.poll();
-                newVirus.add(p.next);
+                Pipe curPipe = q.poll();
+                newVirus.add(curPipe.next);
                     
-                for(Pipe pi : pipes.get(p.next)) {
-                    if(pi.type == type && !virus.contains(pi.next) && !newVirus.contains(pi.next))
-                        q.offer(pi);
+                for(Pipe nxtPipe : pipes.get(curPipe.next)) {
+                    if(nxtPipe.type == type && !virus.contains(nxtPipe.next) && !newVirus.contains(nxtPipe.next))
+                        q.offer(nxtPipe);
                 }
             }
         }
