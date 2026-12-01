@@ -1,0 +1,40 @@
+# [Bronze I] 소수가 아닌 수 2 - 29196 
+
+[문제 링크](https://acmicpc.net/problem/29196) 
+
+### 성능 요약
+
+메모리: 14504 KB, 시간: 128 ms, 언어: Java 8, 점수: 100점
+
+### 분류
+
+애드 혹, 수학
+
+### 제출 일자
+
+2023년 08월 18일 20:33:13
+
+### 문제 설명
+
+<p>이 대회의 운영진 중 한 명인 KSA 학생은 얼마 전 소수 공포증을 극복했으나 또 다른 소수를 구별할 수 없게 되어 버렸다. KSA의 명예를 지키기 위해 어떤 소수 $k$를 입력받아 $k$를 나타내는 분수 $\cfrac{p}{q}$를 아무거나 구해주자.</p>
+
+<p>$p$와 $q$는 $10^{9}$ 이하인 양의 정수이며, $k$와 $\cfrac{p}{q}$의 절대오차 또는 상대오차가 $10^{-6}$ 이하면 정답이다.</p>
+
+### 입력 
+
+ <p>첫 번째 줄에 소수 $k$가 주어진다.</p>
+
+### 출력 
+
+ <p>첫 번째 줄에 조건을 만족하는 분수가 존재한다면 <span style="color:#e74c3c;"><code>YES</code></span>, 아니라면 <span style="color:#e74c3c;"><code>NO</code></span>를 출력한다.</p>
+
+<p>만약 그러한 분수가 존재한다면, 두 번째 줄에 두 정수 $p$, $q$를 공백을 사이에 두고 출력한다. </p>
+
+<p>정답이 여러 개 존재한다면 그중 아무거나 출력해도 상관없다.</p>
+
+### 서브태스크
+
+<div class="table-responsive"><table class="table table-bordered td-middle subtask-table" style="width: 100%;"><thead><tr><th style="width: 5%;">번호</th><th style="width: 5%;">배점</th><th style="width: 90%;">제한</th></tr></thead><tbody><tr data-subtask-id="1"><td>1</td><td>15</td><td class="subtask-body"><p>$k$는 최대 소수점 한 자리까지 주어짐</p>
+</td></tr><tr data-subtask-id="2"><td>2</td><td>85</td><td class="subtask-body"><p>추가 제약 조건 없음</p>
+</td></tr></tbody></table></div>
+
